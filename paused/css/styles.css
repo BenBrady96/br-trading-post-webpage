@@ -1,0 +1,105 @@
+@font-face {
+  font-family: "Literata";
+  src: url("../fonts/literata-latin.woff2") format("woff2");
+  font-weight: 500 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("../fonts/outfit-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --font-serif: "Literata", Georgia, "Times New Roman", serif;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bg: #FFFFFF;
+  --panel: #FBF7F1;
+  --line: rgba(59, 35, 14, .20);
+  --text: #2A1A0D;
+  --text-2: #5C4A3B;
+  --brand: #7D3B0B;
+  --brand-hover: #632E07;
+  --on-brand: #FFFFFF;
+  --focus: #1F6FB2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15100B;
+    --panel: #211A13;
+    --line: rgba(255, 240, 220, .20);
+    --text: #F7EFE5;
+    --text-2: #D3C4B3;
+    --brand: #F0A257;
+    --brand-hover: #F6B677;
+    --on-brand: #1E1207;
+    --focus: #8CC8F5;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.65 var(--font-sans);
+}
+
+.page {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vw, 5rem) 1.25rem 4rem;
+}
+
+.mark { display: block; margin-bottom: 1.5rem; }
+
+h1, h2, h3 { margin: 0; font-family: var(--font-serif); line-height: 1.25; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 7vw, 2.75rem); font-weight: 700; }
+h2 { font-size: 1.5rem; font-weight: 700; }
+h3 { margin-top: 1.75rem; font-size: 1.125rem; font-weight: 700; }
+
+p { margin: .75rem 0 0; }
+.lead { font-size: 1.1875rem; color: var(--text-2); }
+
+section { margin-top: 2.5rem; }
+
+.panel {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.button {
+  display: inline-block;
+  margin-top: .5rem;
+  padding: .8125rem 1.375rem;
+  border-radius: 10px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+a { color: var(--brand); text-underline-offset: .18em; overflow-wrap: anywhere; }
+a:hover { color: var(--brand-hover); }
+.button:hover { background: var(--brand-hover); color: var(--on-brand); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+.button:focus-visible { border-radius: 10px; }
+
+.privacy { padding-top: 2.5rem; border-top: 1px solid var(--line); }
+.updated { color: var(--text-2); font-size: .9375rem; }
+
+ul { margin: .75rem 0 0; padding-left: 1.25rem; }
+li + li { margin-top: .5rem; }
+b { font-weight: 600; }

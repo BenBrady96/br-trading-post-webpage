@@ -6,6 +6,8 @@
 
 <p align="center"><a href="https://brtradingpost.co.uk/"><b>brtradingpost.co.uk</b></a></p>
 
+> The shop is taking a break, so the website shows a holding page (`paused/`) for now.
+
 ## About
 
 BR Trading Post is a small UK trading card shop. We sell Pokémon, One Piece, Disney Lorcana and Yu-Gi-Oh! cards, cards from other trading card games such as Magic: The Gathering and Digimon, and custom binders that we paint by hand.

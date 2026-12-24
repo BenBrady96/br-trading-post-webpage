@@ -12,6 +12,9 @@ on:
 permissions:
   contents: read
 
+env:
+  SHOP: paused
+
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -39,25 +42,37 @@ jobs:
           node-version: 24
 
       - name: Unit tests
+        if: env.SHOP == 'open'
         run: npm run test:unit
 
       - name: Build
+        if: env.SHOP == 'open'
         run: npm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           API_URL: ${{ vars.API_URL }}
 
       - name: Check the built site
+        if: env.SHOP == 'open'
         run: npm test
 
+      - name: Prepare the holding page
+        if: env.SHOP != 'open'
+        run: |
+          cp -r public/fonts paused/fonts
+          npx --yes html-validate@11.16.2 --config .github/html-validate.json "paused/*.html"
+
       - name: Validate HTML
+        if: env.SHOP == 'open'
         run: npx --yes html-validate@11.16.2 --config .github/html-validate.json "dist/**/*.html"
 
       - name: Lighthouse
+        if: env.SHOP == 'open'
         run: npx --yes @lhci/cli@0.15.1 autorun --config=.github/lighthouserc.json
 
       - name: Find changed pages for IndexNow
         id: indexnow
+        if: env.SHOP == 'open'
         run: node scripts/indexnow.mjs diff
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
@@ -65,7 +80,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: dist
+          path: ${{ env.SHOP == 'open' && 'dist' || 'paused' }}
 
   deploy:
     needs: build
